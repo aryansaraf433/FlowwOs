@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Flowwos first-boot system provisioning
+set -euo pipefail
+
+STAMP="/etc/flowwos-initialized"
+if [[ -f "$STAMP" ]]; then
+  exit 0
+fi
+
+# Enable core system services
+systemctl enable --now NetworkManager.service || true
+systemctl enable --now bluetooth.service || true
+systemctl enable --now libvirtd.service || true
+
+# Configure Flatpak + Flathub
+if command -v flatpak >/dev/null 2>&1; then
+  flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+fi
+
+# Configure Waydroid multi-window mode
+if command -v waydroid >/dev/null 2>&1; then
+  systemctl enable waydroid-container.service || true
+  waydroid prop set persist.waydroid.multi_windows true || true
+fi
+
+# Refresh XDG MIME database for .exe, .apk, .dmg, .deb, .rpm routing
+update-mime-database /usr/share/mime || true
+update-desktop-database /usr/share/applications || true
+
+# Regenerate GRUB config with os-prober for dual-boot Windows detection
+if command -v grub-mkconfig >/dev/null 2>&1 && [[ -d /boot/grub ]]; then
+  grub-mkconfig -o /boot/grub/grub.cfg || true
+fi
+
+touch "$STAMP"

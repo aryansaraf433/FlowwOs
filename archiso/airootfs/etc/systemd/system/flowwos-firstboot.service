@@ -1,0 +1,12 @@
+[Unit]
+Description=Flowwos First-Boot Provisioning
+After=network-online.target
+ConditionPathExists=!/etc/flowwos-initialized
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/flowwos-firstboot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

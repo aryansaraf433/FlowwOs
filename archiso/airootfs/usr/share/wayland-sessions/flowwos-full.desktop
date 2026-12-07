@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Flowwos Full (Fluid Glass - ~450 MB)
+Comment=KDE Plasma 6 Wayland with Fluid Glass blur
+Exec=/usr/lib/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland
+Type=Application
+DesktopNames=KDE

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Flowwos Light (LXQt + Picom - ~250 MB)
+Comment=Lightweight LXQt desktop with Picom blur
+Exec=sh -c "picom -b --backend glx --blur-method dual_kawase --blur-strength 6 && exec startlxqt"
+Type=Application
+DesktopNames=LXQt

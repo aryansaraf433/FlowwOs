@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Flowwos Android World Setup (Waydroid + ARM translation + Play Store/MicroG)
+set -euo pipefail
+
+echo "[Flowwos] Initializing Waydroid container with GAPPS..."
+sudo waydroid init -s GAPPS -f
+sudo systemctl enable --now waydroid-container.service
+
+echo "[Flowwos] Enabling Waydroid Multi-Window Mode..."
+waydroid prop set persist.waydroid.multi_windows true
+
+echo "[Flowwos] To inject libndk/libhoudini ARM translation, run waydroid_script:"
+echo "  git clone https://github.com/casualsnek/waydroid_script /tmp/waydroid_script"
+echo "  sudo python3 /tmp/waydroid_script/main.py install libndk"

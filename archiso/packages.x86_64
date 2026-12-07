@@ -1,0 +1,62 @@
+# Flowwos x86_64 Package Manifest
+
+# --- 1. Base System & Kernel (linux-zen includes binder/ashmem for Waydroid) ---
+base
+linux-zen
+linux-zen-headers
+linux-firmware
+amd-ucode
+intel-ucode
+grub
+os-prober
+efibootmgr
+networkmanager
+bluez
+bluez-utils
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+sudo
+git
+curl
+unzip
+
+# --- 2. Display Manager & Fluid Glass RAM Tiers ---
+sddm
+# Full Desktop (~450 MB RAM): KDE Plasma 6 Wayland + Kvantum + Force Blur (Chaotic-AUR)
+plasma-meta
+kwin
+kvantum
+kwin-effects-forceblur
+qt6-declarative
+qt6-5compat
+# Light Desktop (~250 MB RAM): LXQt + Picom
+lxqt
+picom
+# Tiny Mode (128 MB RAM, BIOS): Openbox + zram
+openbox
+zram-generator
+
+# --- 3. The 4 App Worlds ---
+# Windows (.exe / .msi)
+wine-staging
+winetricks
+umu-launcher
+# Heavy Windows Apps (Windows Engine: QEMU/KVM + libvirt + FreeRDP)
+qemu-full
+libvirt
+virt-manager
+freerdp
+# Android (.apk / Multi-window via Chaotic-AUR)
+waydroid
+# Linux Universal (.deb / .rpm / Flathub)
+flatpak
+podman
+distrobox
+
+# --- 4. System Apps & Installer (via Chaotic-AUR) ---
+calamares
+mission-center
+xdg-utils
+desktop-file-utils

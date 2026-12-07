@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Flowwos Smart MIME-Type Router (Invisible 4 App Worlds)
+# Routes .exe/.msi -> Wine/UMU, .apk -> Waydroid, .dmg/.app -> Darling, .deb/.rpm -> Distrobox
+set -euo pipefail
+
+TARGET="${1:-}"
+if [[ -z "$TARGET" ]]; then
+  echo "Usage: flowwos-open <file>"
+  exit 1
+fi
+
+EXT="${TARGET##*.}"
+EXT="${EXT,,}"
+
+case "$EXT" in
+  exe|msi)
+    # Windows World: UMU-Launcher / Wine-GE with isolated prefix
+    export WINEPREFIX="${HOME}/.local/share/flowwos/wine-default"
+    mkdir -p "$WINEPREFIX"
+    if command -v umu-run >/dev/null 2>&1; then
+      exec umu-run "$TARGET"
+    elif command -v bottles-cli >/dev/null 2>&1; then
+      exec bottles-cli run -b "FlowwosDefault" -e "$TARGET"
+    else
+      exec wine "$TARGET"
+    fi
+    ;;
+  apk)
+    # Android World: Waydroid multi-window container
+    waydroid prop set persist.waydroid.multi_windows true >/dev/null 2>&1 || true
+    waydroid app install "$TARGET"
+    ;;
+  dmg|app)
+    # macOS World: Darling translation layer (experimental GUI)
+    if command -v darling >/dev/null 2>&1; then
+      exec darling shell open "$TARGET"
+    else
+      echo "Darling is not installed. Install darling from the Flowwos repo."
+      exit 1
+    fi
+    ;;
+  deb)
+    # Linux Debian World: Distrobox Ubuntu container + desktop export
+    if ! distrobox list | grep -q "flowwos-ubuntu"; then
+      distrobox create --name flowwos-ubuntu --image ubuntu:24.04 --yes
+    fi
+    distrobox enter flowwos-ubuntu -- sudo apt-get update
+    distrobox enter flowwos-ubuntu -- sudo apt-get install -y "$TARGET"
+    ;;
+  rpm)
+    # Linux Fedora World: Distrobox Fedora container + desktop export
+    if ! distrobox list | grep -q "flowwos-fedora"; then
+      distrobox create --name flowwos-fedora --image fedora:41 --yes
+    fi
+    distrobox enter flowwos-fedora -- sudo dnf install -y "$TARGET"
+    ;;
+  *)
+    exec xdg-open "$TARGET"
+    ;;
+esac

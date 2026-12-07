@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Flowwos App Runner
+Comment=Automatically runs Windows, Android, macOS, and Linux packages
+Exec=/usr/local/bin/flowwos-open %f
+Type=Application
+NoDisplay=true
+MimeType=application/x-ms-dos-executable;application/x-msi;application/vnd.android.package-archive;application/x-apple-diskimage;application/vnd.debian.binary-package;application/x-rpm;

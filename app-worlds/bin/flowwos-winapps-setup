@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Flowwos "Windows Engine" Setup (QEMU/KVM + libvirt + FreeRDP RemoteApp)
+set -euo pipefail
+
+echo "[Flowwos] Configuring QEMU/KVM Windows Engine..."
+sudo systemctl enable --now libvirtd.service
+sudo usermod -aG libvirt,kvm "$USER"
+
+mkdir -p "${HOME}/.config/winapps"
+cat <<'EOF' > "${HOME}/.config/winapps/winapps.conf"
+RDP_USER="flowwos"
+RDP_PASS="flowwos"
+RDP_DOMAIN=""
+RDP_IP="192.168.122.10"
+RDP_SCALE="100"
+RDP_FLAGS="/dynamic-resolution +clipboard /sound:sys:pulse"
+EOF
+
+echo "[Flowwos] Windows Engine ready. Place your Windows 11 KVM disk in libvirt as 'RDPWindows' and run WinApps."

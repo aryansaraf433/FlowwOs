@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Flowwos Tiny (Openbox + zram - 128 MB)
+Comment=Ultra-lightweight Openbox session with zram swap
+Exec=openbox-session
+Type=Application
+DesktopNames=Openbox
