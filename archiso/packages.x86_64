@@ -25,11 +25,10 @@ unzip
 
 # --- 2. Display Manager & Fluid Glass RAM Tiers ---
 sddm
-# Full Desktop (~450 MB RAM): KDE Plasma 6 Wayland + Kvantum + Force Blur (Chaotic-AUR)
+# Full Desktop (~450 MB RAM): KDE Plasma 6 Wayland + Kvantum (kwin-effects-forceblur optional via AUR)
 plasma-meta
 kwin
 kvantum
-kwin-effects-forceblur
 qt6-declarative
 qt6-5compat
 # Light Desktop (~250 MB RAM): LXQt + Picom
@@ -56,8 +55,7 @@ flatpak
 podman
 distrobox
 
-# --- 4. System Apps & Installer (via Chaotic-AUR) ---
-calamares
+# --- 4. System Apps & Tools ---
 mission-center
 xdg-utils
 desktop-file-utils
