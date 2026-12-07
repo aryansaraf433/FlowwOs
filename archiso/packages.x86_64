@@ -8,6 +8,7 @@ linux-firmware
 amd-ucode
 intel-ucode
 grub
+syslinux
 os-prober
 efibootmgr
 networkmanager
