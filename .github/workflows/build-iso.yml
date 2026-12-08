@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main, master ]
 
+permissions:
+  contents: write
+
 jobs:
   build-iso:
     runs-on: ubuntu-latest
@@ -26,9 +29,11 @@ jobs:
             archlinux:latest \
             bash -c "pacman-key --init && pacman-key --populate archlinux && pacman -Syu --noconfirm archiso grub && chmod +x scripts/build-iso.sh && ./scripts/build-iso.sh"
 
-      - name: Upload ISO artifact
-        uses: actions/upload-artifact@v4
+      - name: Publish ISO to GitHub Releases
+        uses: softprops/action-gh-release@v2
         with:
-          name: flowwos-iso
-          path: out/*.iso
-          retention-days: 14
+          tag_name: latest
+          name: Flowwos Latest ISO
+          prerelease: true
+          make_latest: true
+          files: out/*.iso

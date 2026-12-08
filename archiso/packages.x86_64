@@ -25,8 +25,15 @@ unzip
 
 # --- 2. Display Manager & Fluid Glass RAM Tiers ---
 sddm
-# Full Desktop (~450 MB RAM): KDE Plasma 6 Wayland + Kvantum (kwin-effects-forceblur optional via AUR)
-plasma-meta
+# Full Desktop (~450 MB RAM): KDE Plasma 6 Wayland + Kvantum (slimmed without KDE bloat)
+plasma-desktop
+plasma-nm
+plasma-pa
+bluedevil
+kscreen
+breeze
+konsole
+dolphin
 kwin
 kvantum
 qt6-declarative
@@ -43,8 +50,8 @@ zram-generator
 wine-staging
 winetricks
 umu-launcher
-# Heavy Windows Apps (Windows Engine: QEMU/KVM + libvirt + FreeRDP)
-qemu-full
+# Heavy Windows Apps (Windows Engine: QEMU/KVM x86_64 + libvirt + FreeRDP)
+qemu-desktop
 libvirt
 virt-manager
 freerdp
